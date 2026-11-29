@@ -15,9 +15,12 @@ organizationalUnits:
   - name: Workloads/Dev
   - name: Workloads/Staging
   - name: Workloads/Prod
+
 quarantineNewAccounts:
   enable: true
   scpPolicyName: "{{ AcceleratorPrefix }}-Quarantine-New-Object"
+
+# Landing Zone Declarative Policies
 declarativePolicies:
   - name: "{{ AcceleratorPrefix }}-Vpc-Block-Public-Access-Guardrail"
     description: >
@@ -34,6 +37,18 @@ declarativePolicies:
       accounts:
         - Network
         - SharedServices
+  - name: "{{ AcceleratorPrefix }}-EC2-Guardrails"
+    description: >
+      Enforce recommended guardrails for Amazon EC2 resources.
+    policy: declarative-policies/lza-ec2-guardrails.json
+    type: customerManaged
+    deploymentTargets:
+      organizationalUnits:
+        - Infrastructure
+        - Security
+        - Workloads
+
+# Landing Zone Resource Control Policies
 resourceControlPolicies:
   - name: "{{ AcceleratorPrefix }}-Core-Rcp-Guardrails"
     description: >
@@ -44,6 +59,8 @@ resourceControlPolicies:
         - Infrastructure
         - Security
         - Workloads
+
+# Landing Zone Service Control Policies
 serviceControlPolicies:
   - name: "{{ AcceleratorPrefix }}-Core-Guardrails-1"
     description: >
@@ -120,6 +137,38 @@ serviceControlPolicies:
     type: customerManaged
     deploymentTargets:
       organizationalUnits: []
+  - name: "{{ AcceleratorPrefix }}-EC2-Guardrails"
+    description: >
+      Enforces recommended core guardrails for Amazon EC2 resources.
+    policy: service-control-policies/lza-ec2-guardrails.json
+    type: customerManaged
+    deploymentTargets:
+      organizationalUnits:
+        - Infrastructure
+        - Security
+        - Workloads
+  - name: "{{ AcceleratorPrefix }}-ELB-Guardrails"
+    description: >
+      Enforces recommended core guardrails for AWS Elastic Load Balancing resources.
+    policy: service-control-policies/lza-elb-guardrails.json
+    type: customerManaged
+    deploymentTargets:
+      organizationalUnits:
+        - Security
+        - Workloads
+      accounts:
+        - Network
+        - SharedServices
+  - name: "{{ AcceleratorPrefix }}-Lambda-Guardrails"
+    description: >
+      Enforces recommended core guardrails for AWS Lambda resources.
+    policy: service-control-policies/lza-lambda-guardrails.json
+    type: customerManaged
+    deploymentTargets:
+      organizationalUnits:
+        - Infrastructure
+        - Security
+        - Workloads
 
 taggingPolicies:
   # AWS Organizations Tagging Policies

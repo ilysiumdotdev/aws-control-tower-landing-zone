@@ -1,0 +1,40 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "GRLAMBDADenyFunctionUrls",
+      "Effect": "Deny",
+      "Action": [
+        "lambda:CreateFunctionUrlConfig",
+        "lambda:UpdateFunctionUrlConfig"
+      ],
+      "Resource": "arn:${PARTITION}:lambda:*:*:function:*"
+    },
+    {
+      "Sid": "GRLAMBDARestrictFunctionAccesstoSameAccountPrincipals",
+      "Effect": "Deny",
+      "Action": "lambda:AddPermission",
+      "Resource": "arn:${PARTITION}:lambda:*:*:function:*",
+      "Condition": {
+        "StringNotLike": {
+          "lambda:Principal": [
+            "arn:*:iam::${aws:PrincipalAccount}:*",
+            "${aws:PrincipalAccount}",
+            "*.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "GRLAMBDARequireLambdaInVpc",
+      "Effect": "Deny",
+      "Action": ["lambda:CreateFunction", "lambda:UpdateFunctionConfiguration"],
+      "Resource": "arn:${PARTITION}:lambda:*:*:function:*",
+      "Condition": {
+        "Null": {
+          "lambda:VpcIds": "true"
+        }
+      }
+    }
+  ]
+}
