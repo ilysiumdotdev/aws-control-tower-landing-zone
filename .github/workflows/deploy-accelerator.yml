@@ -15,7 +15,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: node:22.23.5@sha256:81ad3f93f122008a146891525948c689cfd8e9ff9f8cb8445cc95991d7a0251c
+      image: node:26.15.1@sha256:e1ad779fb36926d6b5307814faec1b3221af7e761c7c665b028be0107b6964ae
 
     permissions:
       contents: read
