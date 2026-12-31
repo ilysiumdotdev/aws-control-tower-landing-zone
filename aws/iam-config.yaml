@@ -20,21 +20,7 @@ identityCenter:
           - arn:aws:iam::aws:policy/AWSBillingReadOnlyAccess
       sessionDuration: 60
 
-    - name: "{{ AcceleratorPrefix }}-Landing-Zone-Operator"
-      description: >
-        This policy grants permissions to view resources and metadata across
-        all AWS services, as well as operational data such as CloudWatch Logs
-        and Billing information. It also grants the ability to approve 
-        CodePipeline pipeline executions for landing zone deployments.
-      policies:
-        awsManaged:
-          - arn:aws:iam::aws:policy/job-function/ViewOnlyAccess
-          - arn:aws:iam::aws:policy/CloudWatchLogsReadOnlyAccess
-          - arn:aws:iam::aws:policy/AWSBillingReadOnlyAccess
-          - arn:aws:iam::aws:policy/AWSCodePipelineApproverAccess
-        customerManaged:
-          - "{{ AcceleratorPrefix }}-Control-Tower-ReadOnly-Policy"
-      sessionDuration: 60
+
 
 providers: []
 
@@ -58,6 +44,8 @@ policySets:
       accounts:
         - Management
     policies:
+      - name: "{{ AcceleratorPrefix }}-Break-Glass-User-Policy"
+        policy: iam-policies/break-glass-user-policy.json
       - name: "{{ AcceleratorPrefix }}-Control-Tower-ReadOnly-Policy"
         policy: iam-policies/control-tower-readonly-policy.json
 
@@ -90,6 +78,32 @@ roleSets:
           customerManaged:
             - "{{ AcceleratorPrefix }}-Default-SSM-S3-Policy"
         boundaryPolicy: "{{ AcceleratorPrefix }}-End-User-Policy"
+  - deploymentTargets:
+      organizationalUnits:
+        - Root
+    roles:
+      - name: "{{ AcceleratorPrefix }}-Break-Glass-Role"
+        assumedBy:
+          - type: account
+            principal: "{{ ManagementAccountId }}"
+        policies:
+          awsManaged:
+            - AdministratorAccess
 
-groupSets: []
-userSets: []
+groupSets:
+  - deploymentTargets:
+      accounts:
+        - Management
+    groups:
+      - name: BreakGlassUsers
+        policies:
+          customerManaged:
+            - "{{ AcceleratorPrefix }}-Break-Glass-User-Policy"
+
+userSets:
+  - deploymentTargets:
+      accounts:
+        - Management
+    users:
+      - username: "{{ AcceleratorPrefix }}-Break-Glass"
+        group: BreakGlassUsers
