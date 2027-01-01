@@ -62,7 +62,7 @@
       ],
       "Condition": {
         "ArnLike": {
-          "iam:PermissionsBoundary": "arn:${PARTITION}:iam::*:policy/${ACCELERATOR_PREFIX}-End-User-Policy"
+          "iam:PermissionsBoundary": "arn:${PARTITION}:iam::*:policy/${ACCELERATOR_PREFIX}-Iam-Boundary-Policy"
         }
       }
     },

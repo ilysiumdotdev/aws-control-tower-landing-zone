@@ -1,0 +1,51 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "GREC2DenyPublicAMISharing",
+      "EFfect": "Deny",
+      "Action": "ec2:ModifyImageAttribute",
+      "Resource": "arn:${PARTITION}:ec2:*::image/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:Add/group": "all"
+        }
+      }
+    },
+    {
+      "Sid": "GREC2DenyPublicSharingOfEBSSnapshot",
+      "EFfect": "Deny",
+      "Action": "ec2:ModifySnapshotAttribute",
+      "Resource": "arn:${PARTITION}:ec2:*::snapshot/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:Add/group": "all"
+        }
+      }
+    },
+    {
+      "Sid": "GREC2DenyEC2VMImportExport",
+      "EFfect": "Deny",
+      "Action": [
+        "ec2:CreateInstanceExportTask",
+        "ec2:ExportImage",
+        "ec2:ImportImage",
+        "ec2:ImportSnapshot",
+        "ec2:ImportInstance",
+        "ec2:ImportVolume"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "GREC2DenyLaunchWithPublicIp",
+      "Effect": "Deny",
+      "Action": "ec2:RunInstances",
+      "Resource": "*",
+      "Condition": {
+        "Bool": {
+          "ec2:AssociatePublicIpAddress": "true"
+        }
+      }
+    }
+  ]
+}

@@ -7,8 +7,37 @@
 identityCenter:
   name: "{{ AcceleratorPrefix }}-IdentityCenter"
   delegatedAdminAccount: SharedServices
+  identityCenterPermissionSets:
+    - name: "{{ AcceleratorPrefix }}-Landing-Zone-Operator"
+      description: >
+        This policy grants permissions to view resources and metadata across
+        all AWS services, as well as operational data such as CloudWatch Logs
+        and Billing information. It also grants the ability to approve 
+        CodePipeline pipeline executions for landing zone deployments.
+      policies:
+        awsManaged:
+          - arn:aws:iam::aws:policy/job-function/ViewOnlyAccess
+          - arn:aws:iam::aws:policy/CloudWatchLogsReadOnlyAccess
+          - arn:aws:iam::aws:policy/AWSBillingReadOnlyAccess
+          - arn:aws:iam::aws:policy/AWSCodePipelineApproverAccess
+        customerManaged:
+          - "{{ AcceleratorPrefix }}-Control-Tower-ReadOnly-Policy"
+      sessionDuration: 60
+    
+    - name: "{{ AcceleratorPrefix }}-ReadOnly-Admin"
+      description: >
+        This policy grants permissions to view resources and metadata across
+        all AWS services, as well as operational data such as CloudWatch Logs
+        and Billing information.
+      policies:
+        awsManaged:
+          - arn:aws:iam:aws:policy/job-function/ViewOnlyAccess
+          - arn:aws:iam::aws:policy/CloudWatchLogsReadOnlyAccess
+          - arn:aws:iam::aws:policy/AWSBillingReadOnlyAccess
+      sessionDuration: 60
 
 providers: []
+
 policySets:
   - deploymentTargets:
       organizationalUnits:
@@ -16,13 +45,24 @@ policySets:
       excludedAccounts:
         - Management
     policies:
-      - name: "{{ AcceleratorPrefix }}-End-User-Policy"
-        policy: iam-policies/sample-end-user-policy.json
       # This policy allows instances to retrieve critical data related to proper instance management.
       #   - https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent-technical-details.html
       #   - https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-instance-permissions.html
       - name: "{{ AcceleratorPrefix }}-Default-SSM-S3-Policy"
         policy: iam-policies/ssm-s3-policy.json
+      - name: "{{ AcceleratorPrefix }}-End-User-Policy"
+        policy: iam-policies/end-user-policy.json
+      - name: "{{ AcceleratorPrefix }}-Iam-Boundary-Policy"
+        policy: iam-policies/iam-boundary-policy.json 
+
+  - deploymentTargets:
+      accounts:
+        - Management
+    policies:
+      - name: "{{ AcceleratorPrefix }}-Break-Glass-User-Policy"
+        policy: iam-policies/break-glass-user-policy.json
+      - name: "{{ AcceleratorPrefix }}-Control-Tower-ReadOnly-Policy"
+        policy: iam-policies/control-tower-readonly-policy.json
 
 roleSets:
   - deploymentTargets:
@@ -52,6 +92,34 @@ roleSets:
             - CloudWatchAgentServerPolicy
           customerManaged:
             - "{{ AcceleratorPrefix }}-Default-SSM-S3-Policy"
-        boundaryPolicy: "{{ AcceleratorPrefix }}-End-User-Policy"
-groupSets: []
-userSets: []
+        boundaryPolicy: "{{ AcceleratorPrefix }}-Iam-Boundary-Policy"
+  
+  - deploymentTargets:
+      organizationalUnits:
+        - Root
+    roles:
+      - name: "{{ AcceleratorPrefix }}-Break-Glass-Role"
+        assumedBy:
+          - type: account
+            principal: "{{ ManagementAccountId }}"
+        policies:
+          awsManaged:
+            - AdministratorAccess
+
+groupSets:
+  - deploymentTargets:
+      accounts:
+        - Management
+    groups:
+      - name: BreakGlassUsers
+        policies:
+          customerManaged:
+            - "{{ AcceleratorPrefix }}-Break-Glass-User-Policy"
+
+userSets:
+  - deploymentTargets:
+      accounts:
+        - Management
+    users:
+      - username: "{{ AcceleratorPrefix }}-Break-Glass"
+        group: BreakGlassUsers

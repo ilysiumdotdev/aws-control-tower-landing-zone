@@ -1,0 +1,48 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "GRECSDenyAutoAssignPublicIp",
+      "Effect": "Deny",
+      "Action": ["ecs:CreateService", "ecs:UpdateService"],
+      "Resource": "*",
+      "Condition": {
+        "Bool": {
+          "ecs:auto-assign-public-ip": "true"
+        }
+      }
+    },
+    {
+      "Sid": "GRECSDenyPrivilegedTask",
+      "Effect": "Deny",
+      "Action": [
+        "ecs:CreateService",
+        "ecs:UpdateService",
+        "ecs:RunTask",
+        "ecs:StartTask"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "ecs:privileged": "true"
+        }
+      }
+    },
+    {
+      "Sid": "GRECSDenyEnableExecuteCommand",
+      "Effect": "Deny",
+      "Action": [
+        "ecs:CreateService",
+        "ecs:UpdateService",
+        "ecs:RunTask",
+        "ecs:StartTask"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "ecs:enable-execute-command": "true"
+        }
+      }
+    }
+  ]
+}

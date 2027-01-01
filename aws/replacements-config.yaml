@@ -21,6 +21,10 @@ globalReplacements:
       - "us-east-2" # <----- UPDATE TO INCLUDE HOME REGION + ADDITIONAL REGIONS TO ENABLE
       # - "us-west-2" # <----- ADD ADDITIONAL REGIONS AS NEEDED
 
+  - key: ManagementAccountId
+    type: String
+    value: 907480720489
+
   # AWS Budgets Notification Emails
   - key: BudgetsEmail
     type: String
