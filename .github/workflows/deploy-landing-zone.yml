@@ -30,20 +30,15 @@ jobs:
       - name: Upload Config
         env:
           AWS_ACCELERATOR_CONFIG_BUCKET: ${{ vars.AWS_ACCELERATOR_CONFIG_BUCKET }}
-        shell: bash
+        working-directory: aws/
         run: |
-          yum install -y zip
-
           archive_path="$GITHUB_WORKSPACE/aws-accelerator-config.zip"
-          config_path="zipped/aws-accelerator-config.zip"
-          cd $GITHUB_WORKSPACE/aws
           zip -r $archive_path .
-
-          aws s3 cp $archive_path s3://$AWS_ACCELERATOR_CONFIG_BUCKET/$config_path
+          aws s3 cp $archive_path \
+            s3://$AWS_ACCELERATOR_CONFIG_BUCKET/zipped/aws-accelerator-config.zip
 
       - name: Trigger Pipeline
         env:
           AWS_ACCELERATOR_CODEPIPELINE: ${{ vars.AWS_ACCELERATOR_CODEPIPELINE }}
-        shell: bash
         run: |
           aws codepipeline start-pipeline-execution --name $AWS_ACCELERATOR_CODEPIPELINE
