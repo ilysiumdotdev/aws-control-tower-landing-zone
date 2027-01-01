@@ -113,7 +113,7 @@ resource "aws_iam_role" "lza_trigger_role" {
         Condition = {
           StringEquals = {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-            "token.actions.githubusercontent.com:sub" = "repo:ilysiumdotdev@203716773/aws-control-tower-landing-zone@1301827889:environment:landing-zone"
+            "token.actions.githubusercontent.com:sub" = "repo:ilysiumdotdev@203716773/aws-landing-zone@1301827889:environment:landing-zone"
           }
         }
       }
