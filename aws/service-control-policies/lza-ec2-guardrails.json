@@ -3,7 +3,7 @@
   "Statement": [
     {
       "Sid": "GREC2DenyPublicAMISharing",
-      "EFfect": "Deny",
+      "Effect": "Deny",
       "Action": "ec2:ModifyImageAttribute",
       "Resource": "arn:${PARTITION}:ec2:*::image/*",
       "Condition": {
@@ -14,7 +14,7 @@
     },
     {
       "Sid": "GREC2DenyPublicSharingOfEBSSnapshot",
-      "EFfect": "Deny",
+      "Effect": "Deny",
       "Action": "ec2:ModifySnapshotAttribute",
       "Resource": "arn:${PARTITION}:ec2:*::snapshot/*",
       "Condition": {
@@ -25,7 +25,7 @@
     },
     {
       "Sid": "GREC2DenyEC2VMImportExport",
-      "EFfect": "Deny",
+      "Effect": "Deny",
       "Action": [
         "ec2:CreateInstanceExportTask",
         "ec2:ExportImage",
