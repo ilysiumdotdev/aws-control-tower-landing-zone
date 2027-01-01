@@ -9,6 +9,11 @@
         "controltower:Describe*"
       ],
       "Resource": "*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["controlcatalog:Get*", "controlcatalog:List*"],
+      "Resource": "*"
     }
   ]
 }
