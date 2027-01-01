@@ -4,7 +4,7 @@
     {
       "Effect": "Allow",
       "Action": "sts:AssumeRole",
-      "Resource": "arn:${PARTITION}:iam::*:role/${ACCELERATOR_PREFIX}-Break-Glass-Role"
+      "Resource": "arn:${PARTITION}:iam::*:role/Ilysium-Break-Glass-Role"
     }
   ]
 }
