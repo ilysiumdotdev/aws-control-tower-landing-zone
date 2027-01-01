@@ -23,7 +23,7 @@ globalReplacements:
 
   - key: ManagementAccountId
     type: String
-    value: 907480720489
+    value: "907480720489"
 
   # AWS Budgets Notification Emails
   - key: BudgetsEmail
