@@ -1,0 +1,10 @@
+{
+  "ec2_attributes": {
+    "serial_console_access": {
+      "status": {
+        "@@assign": "disabled",
+        "@@operators_allowed_for_child_policies": ["@@all"]
+      }
+    }
+  }
+}
