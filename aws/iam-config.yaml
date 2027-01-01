@@ -17,13 +17,12 @@ identityCenter:
       policies:
         awsManaged:
           - arn:aws:iam::aws:policy/job-function/ViewOnlyAccess
-          - arn:aws:iam::aws:policy/CloudWatchLogsReadOnlyAccess
           - arn:aws:iam::aws:policy/AWSBillingReadOnlyAccess
           - arn:aws:iam::aws:policy/AWSCodePipelineApproverAccess
+          - arn:aws:iam::aws:policy/CloudWatchLogsReadOnlyAccess
         customerManaged:
           - "{{ AcceleratorPrefix }}-Control-Tower-ReadOnly-Policy"
       sessionDuration: 60
-    
     - name: "{{ AcceleratorPrefix }}-ReadOnly-Admin"
       description: >
         This policy grants permissions to view resources and metadata across
@@ -31,9 +30,9 @@ identityCenter:
         and Billing information.
       policies:
         awsManaged:
-          - arn:aws:iam:aws:policy/job-function/ViewOnlyAccess
-          - arn:aws:iam::aws:policy/CloudWatchLogsReadOnlyAccess
+          - arn:aws:iam::aws:policy/job-function/ViewOnlyAccess
           - arn:aws:iam::aws:policy/AWSBillingReadOnlyAccess
+          - arn:aws:iam::aws:policy/CloudWatchLogsReadOnlyAccess
       sessionDuration: 60
 
 providers: []
