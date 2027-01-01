@@ -37,10 +37,20 @@ declarativePolicies:
       accounts:
         - Network
         - SharedServices
-  - name: "{{ AcceleratorPrefix }}-EC2-Guardrails"
+  - name: "{{ AcceleratorPrefix }}-EC2-Block-Image-Public-Access-Guardrail"
     description: >
-      Enforce recommended guardrails for Amazon EC2 resources.
-    policy: declarative-policies/lza-ec2-guardrails.json
+      Declarative policies to block public access to EC2 images.
+    policy: declarative-policies/lza-ec2-block-image-public-access.json
+    type: customerManaged
+    deploymentTargets:
+      organizationalUnits:
+        - Infrastructure
+        - Security
+        - Workloads
+  - name: "{{ AcceleratorPrefix }}-EC2-Block-Serial-Console-Access-Guardrail"
+    description: >
+      Declarative policies to block serial console access to EC2 instances.
+    policy: declarative-policies/lza-ec2-block-serial-console-access.json
     type: customerManaged
     deploymentTargets:
       organizationalUnits:

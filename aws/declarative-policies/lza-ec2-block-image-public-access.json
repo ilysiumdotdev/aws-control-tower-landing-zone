@@ -1,0 +1,14 @@
+{
+  "image_block_public_access": {
+    "state": {
+      "@@assign": "block_new_sharing",
+      "@@operators_allowed_for_child_policies": ["@@all"]
+    }
+  },
+  "snapshot_block_public_access": {
+    "state": {
+      "@@assign": "block_all_sharing",
+      "@@operators_allowed_for_child_policies": ["@@all"]
+    }
+  }
+}
