@@ -29,7 +29,7 @@ jobs:
 
       - name: Upload Config
         env:
-          AWS_ACCELERATOR_CONFIG_BUCKET: ${{ vars.AWS_ACCELERATOR_CONFIG_BUCKET }}
+          AWS_ACCELERATOR_CONFIG_BUCKET: ${{ vars.AWS_LZA_CONFIG_BUCKET }}
         working-directory: aws/
         run: |
           archive_path="$GITHUB_WORKSPACE/aws-accelerator-config.zip"
@@ -39,6 +39,6 @@ jobs:
 
       - name: Trigger Pipeline
         env:
-          AWS_ACCELERATOR_CODEPIPELINE: ${{ vars.AWS_ACCELERATOR_CODEPIPELINE }}
+          AWS_ACCELERATOR_CODEPIPELINE: ${{ vars.AWS_LZA_CODEPIPELINE }}
         run: |
           aws codepipeline start-pipeline-execution --name $AWS_ACCELERATOR_CODEPIPELINE
