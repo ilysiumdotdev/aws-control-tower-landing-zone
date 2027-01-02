@@ -8,7 +8,7 @@ identityCenter:
   name: "{{ AcceleratorPrefix }}-IdentityCenter"
   delegatedAdminAccount: SharedServices
   identityCenterPermissionSets:
-    - name: IlysiumAccountAdminReadOnlyAccess
+    - name: IlysiumAccountReadOnlyAccess
       description: >
         This policy grants permissions to view resources and metadata
         across all AWS services, read operational CloudWatch data, 
@@ -34,7 +34,7 @@ identityCenter:
         customerManaged:
           - "{{ AcceleratorPrefix }}-Control-Tower-ReadOnly-Policy"
       sessionDuration: 60
-    - name: IlysiumPlatformAdminReadOnlyAccess
+    - name: IlysiumPlatformReadOnlyAccess
       description: >
         This policy grants permissions to view resources and metadata
         across all AWS services and read billing information.
@@ -43,7 +43,7 @@ identityCenter:
           - arn:aws:iam::aws:policy/job-function/ViewOnlyAccess
           - arn:aws:iam::aws:policy/AWSBillingReadOnlyAccess
       sessionDuration: 60
-    - name: IlysiumIdentityAdminReadOnlyAccess
+    - name: IlysiumIdentityReadOnlyAccess
       description: >
         This policy grants permissions to view resources and metadata
         across all AWS services and read IAM Identity Center configuration.
@@ -55,24 +55,24 @@ identityCenter:
       sessionDuration: 60
 
   identityCenterAssignments:
-    - name: RootPlatformAdminReadOnlyAccessAssignments
+    - name: RootPlatformReadOnlyAccessAssignments
       principalId: "c1db3520-d071-70df-d33c-13799ff35e27"
       principalType: USER
-      permissionSetName: IlysiumPlatformAdminReadOnlyAccess
+      permissionSetName: IlysiumPlatformReadOnlyAccess
       deploymentTargets:
         organizationalUnits:
           - Root
-    - name: SecurityAccountAdminReadOnlyAccessAssignments
+    - name: SecurityAccountReadOnlyAccessAssignments
       principalId: "c1db3520-d071-70df-d33c-13799ff35e27"
       principalType: USER
-      permissionSetName: IlysiumAccountAdminReadOnlyAccess
+      permissionSetName: IlysiumAccountReadOnlyAccess
       deploymentTargets:
         organizationalUnits:
           - Security
-    - name: InfrastructureAccountAdminReadOnlyAccessAssignments
+    - name: InfrastructureAccountReadOnlyAccessAssignments
       principalId: "c1db3520-d071-70df-d33c-13799ff35e27"
       principalType: USER
-      permissionSetName: IlysiumAccountAdminReadOnlyAccess
+      permissionSetName: IlysiumAccountReadOnlyAccess
       deploymentTargets:
         organizationalUnits:
           - Infrastructure
@@ -83,10 +83,10 @@ identityCenter:
       deploymentTargets:
         accounts:
           - Management
-    - name: SharedServicesIdentityAdminReadOnlyAccessAssignments
+    - name: SharedServicesIdentityReadOnlyAccessAssignments
       principalId: "c1db3520-d071-70df-d33c-13799ff35e27"
       principalType: USER
-      permissionSetName: IlysiumIdentityAdminReadOnlyAccess
+      permissionSetName: IlysiumIdentityReadOnlyAccess
       deploymentTargets:
         accounts:
           - SharedServices
