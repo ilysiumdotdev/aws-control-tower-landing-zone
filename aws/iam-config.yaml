@@ -8,12 +8,23 @@ identityCenter:
   name: "{{ AcceleratorPrefix }}-IdentityCenter"
   delegatedAdminAccount: SharedServices
   identityCenterPermissionSets:
-    - name: "{{ AcceleratorPrefix }}-Landing-Zone-Operator"
+    - name: IlysiumAccountAdminReadOnlyAccess
       description: >
-        This policy grants permissions to view resources and metadata across
-        all AWS services, as well as operational data such as CloudWatch Logs
-        and Billing information. It also grants the ability to approve 
-        CodePipeline pipeline executions for landing zone deployments.
+        This policy grants permissions to view resources and metadata
+        across all AWS services, read operational CloudWatch data, 
+        and read billing information.
+      policies:
+        awsManaged:
+          - arn:aws:iam::aws:policy/job-function/ViewOnlyAccess
+          - arn:aws:iam::aws:policy/AWSBillingReadOnlyAccess
+          - arn:aws:iam::aws:policy/CloudWatchLogsReadOnlyAccess
+      sessionDuration: 60
+    - name: IlysiumLandingZoneOperatorAccess
+      description: >
+        This policy grants permissions to view resources and metadata
+        across all AWS services, read Control Tower status and catalog controls,
+        read operational CloudWatch data, read billing information, and
+        approve CodePipeline executions.
       policies:
         awsManaged:
           - arn:aws:iam::aws:policy/job-function/ViewOnlyAccess
@@ -23,17 +34,62 @@ identityCenter:
         customerManaged:
           - "{{ AcceleratorPrefix }}-Control-Tower-ReadOnly-Policy"
       sessionDuration: 60
-    - name: "{{ AcceleratorPrefix }}-ReadOnly-Admin"
+    - name: IlysiumPlatformAdminReadOnlyAccess
       description: >
-        This policy grants permissions to view resources and metadata across
-        all AWS services, as well as operational data such as CloudWatch Logs
-        and Billing information.
+        This policy grants permissions to view resources and metadata
+        across all AWS services and read billing information.
       policies:
         awsManaged:
           - arn:aws:iam::aws:policy/job-function/ViewOnlyAccess
           - arn:aws:iam::aws:policy/AWSBillingReadOnlyAccess
-          - arn:aws:iam::aws:policy/CloudWatchLogsReadOnlyAccess
       sessionDuration: 60
+    - name: IlysiumIdentityAdminReadOnlyAccess
+      description: >
+        This policy grants permissions to view resources and metadata
+        across all AWS services and read IAM Identity Center configuration.
+      policies:
+        awsManaged:
+          - arn:aws:iam::aws:policy/job-function/ViewOnlyAccess
+        customerManaged:
+          - "{{ AcceleratorPrefix }}-IAM-Identity-Center-ReadOnly-Policy"
+      sessionDuration: 60
+
+  identityCenterAssignments:
+    - name: RootPlatformAdminReadOnlyAccessAssignments
+      principalId: "c1db3520-d071-70df-d33c-13799ff35e27"
+      principalType: USER
+      permissionSetName: IlysiumPlatformAdminReadOnlyAccess
+      deploymentTargets:
+        organizationalUnits:
+          - Root
+    - name: SecurityAccountAdminReadOnlyAccessAssignments
+      principalId: "c1db3520-d071-70df-d33c-13799ff35e27"
+      principalType: USER
+      permissionSetName: IlysiumAccountAdminReadOnlyAccess
+      deploymentTargets:
+        organizationalUnits:
+          - Security
+    - name: InfrastructureAccountAdminReadOnlyAccessAssignments
+      principalId: "c1db3520-d071-70df-d33c-13799ff35e27"
+      principalType: USER
+      permissionSetName: IlysiumAccountAdminReadOnlyAccess
+      deploymentTargets:
+        organizationalUnits:
+          - Infrastructure
+    - name: ManagementLandingZoneOperatorAccessAssignments
+      principalId: "c1db3520-d071-70df-d33c-13799ff35e27"
+      principalType: USER
+      permissionSetName: IlysiumLandingZoneOperatorAccess
+      deploymentTargets:
+        accounts:
+          - Management
+    - name: SharedServicesIdentityAdminReadOnlyAccessAssignments
+      principalId: "c1db3520-d071-70df-d33c-13799ff35e27"
+      principalType: USER
+      permissionSetName: IlysiumIdentityAdminReadOnlyAccess
+      deploymentTargets:
+        accounts:
+          - SharedServices
 
 providers: []
 
@@ -52,8 +108,7 @@ policySets:
       - name: "{{ AcceleratorPrefix }}-End-User-Policy"
         policy: iam-policies/end-user-policy.json
       - name: "{{ AcceleratorPrefix }}-Iam-Boundary-Policy"
-        policy: iam-policies/iam-boundary-policy.json 
-
+        policy: iam-policies/iam-boundary-policy.json
   - deploymentTargets:
       accounts:
         - Management
@@ -62,6 +117,12 @@ policySets:
         policy: iam-policies/break-glass-user-policy.json
       - name: "{{ AcceleratorPrefix }}-Control-Tower-ReadOnly-Policy"
         policy: iam-policies/control-tower-readonly-policy.json
+  - deploymentTargets:
+      accounts:
+        - SharedServices
+    policies:
+      - name: "{{ AcceleratorPrefix }}-IAM-Identity-Center-ReadOnly-Policy"
+        policy: iam-policies/iam-identity-center-readonly-policy.json
 
 roleSets:
   - deploymentTargets:
@@ -92,7 +153,6 @@ roleSets:
           customerManaged:
             - "{{ AcceleratorPrefix }}-Default-SSM-S3-Policy"
         boundaryPolicy: "{{ AcceleratorPrefix }}-Iam-Boundary-Policy"
-  
   - deploymentTargets:
       organizationalUnits:
         - Root
