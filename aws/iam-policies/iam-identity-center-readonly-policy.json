@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "sso:Get*",
+        "sso:List*",
+        "sso:Describe*",
+        "sso-directory:Get*",
+        "sso-directory:List*",
+        "sso-directory:Describe*",
+        "sso-directory:Search*",
+        "identitystore:List*",
+        "identitystore:Describe*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
