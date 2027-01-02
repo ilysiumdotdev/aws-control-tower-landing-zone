@@ -54,6 +54,43 @@ identityCenter:
           - "{{ AcceleratorPrefix }}-IAM-Identity-Center-ReadOnly-Policy"
       sessionDuration: 60
 
+  identityCenterAssignments:
+    - name: RootPlatformAdminReadOnlyAccessAssignments
+      principalId: "c1db3520-d071-70df-d33c-13799ff35e27"
+      principalType: USER
+      permissionSetName: IlysiumPlatformAdminReadOnlyAccess
+      deploymentTargets:
+        organizationalUnits:
+          - Root
+    - name: SecurityAccountAdminReadOnlyAccessAssignments
+      principalId: "c1db3520-d071-70df-d33c-13799ff35e27"
+      principalType: USER
+      permissionSetName: IlysiumAccountAdminReadOnlyAccess
+      deploymentTargets:
+        organizationalUnits:
+          - Security
+    - name: InfrastructureAccountAdminReadOnlyAccessAssignments
+      principalId: "c1db3520-d071-70df-d33c-13799ff35e27"
+      principalType: USER
+      permissionSetName: IlysiumAccountAdminReadOnlyAccess
+      deploymentTargets:
+        organizationalUnits:
+          - Infrastructure
+    - name: ManagementLandingZoneOperatorAccessAssignments
+      principalId: "c1db3520-d071-70df-d33c-13799ff35e27"
+      principalType: USER
+      permissionSetName: IlysiumLandingZoneOperatorAccess
+      deploymentTargets:
+        accounts:
+          - Management
+    - name: SharedServicesIdentityAdminReadOnlyAccessAssignments
+      principalId: "c1db3520-d071-70df-d33c-13799ff35e27"
+      principalType: USER
+      permissionSetName: IlysiumIdentityAdminReadOnlyAccess
+      deploymentTargets:
+        accounts:
+          - SharedServices
+
 providers: []
 
 policySets:
